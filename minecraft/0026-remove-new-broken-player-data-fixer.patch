@@ -1,4 +1,4 @@
-From 4272a822aa891bf7602f90ce969c59860c294f4f Mon Sep 17 00:00:00 2001
+From 765ff9d274bfaa45b96d07003cb16813cd976a0b Mon Sep 17 00:00:00 2001
 From: Brokkonaut <hannos17@gmx.de>
 Date: Sun, 1 Jun 2025 06:26:10 +0200
 Subject: [PATCH] remove new broken player data fixer
@@ -8,21 +8,21 @@ Subject: [PATCH] remove new broken player data fixer
  1 file changed, 18 deletions(-)
 
 diff --git a/net/minecraft/util/datafix/DataFixers.java b/net/minecraft/util/datafix/DataFixers.java
-index ecbb49a9..ab0d89de 100644
+index 7445cb1d..0f35ec52 100644
 --- a/net/minecraft/util/datafix/DataFixers.java
 +++ b/net/minecraft/util/datafix/DataFixers.java
-@@ -549,24 +549,6 @@ public class DataFixers {
+@@ -569,24 +569,6 @@ public class DataFixers {
          Schema v1456 = fixerUpper.addSchema(1456, SAME_NAMESPACED);
          fixerUpper.addFixer(new EntityItemFrameDirectionFix(v1456, false));
          Schema v1458 = fixerUpper.addSchema(1458, V1458::new);
 -        // CraftBukkit start
 -        // API allows setting player custom names, so we need to convert them.
 -        // This does *not* handle upgrades in any other version, but generally those shouldn't need conversion.
--        fixerUpper.addFixer(new DataFix(v1458, false) {
+-        fixerUpper.addFixer(new com.mojang.datafixers.DataFix(v1458, false) {
 -            @Override
--            protected TypeRewriteRule makeRule() {
+-            protected com.mojang.datafixers.TypeRewriteRule makeRule() {
 -                return this.fixTypeEverywhereTyped("Player CustomName", this.getInputSchema().getType(References.PLAYER), typed -> {
--                    return typed.update(DSL.remainderFinder(), dynamic -> {
+-                    return typed.update(com.mojang.datafixers.DSL.remainderFinder(), dynamic -> {
 -                        final String customName = dynamic.get("CustomName").asString("");
 -                        if (customName.isEmpty()) {
 -                            return dynamic.remove("CustomName");
